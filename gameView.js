@@ -20,13 +20,19 @@ export class GameView {
       const cellEl = this.cells[cellState.id];
       if (!cellEl) continue;
 
+      // show snake image, if hasMole, cover it
+      if (cellState.hasSnake) {
+        cellEl.innerHTML = `<img src="./src/snake.jpeg" alt="snake" />`;
+        continue;
+      }
+
       if (cellState.hasMole) {
         // show mole image
         cellEl.innerHTML = `<img src="./src/mole.jpeg" alt="mole" />`;
-        cellEl.dataset.mole = "1";
+        // cellEl.dataset.mole = "1";
       } else {
         cellEl.innerHTML = "";
-        delete cellEl.dataset.mole;
+        // delete cellEl.dataset.mole;
       }
     }
   }

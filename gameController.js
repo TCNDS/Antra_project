@@ -34,13 +34,21 @@ export class GameController {
       }
     }, 1000);
 
-    // spawn moles every second (max 3)
+    // spawn moles every second (max 3) with 2s duration
     this.model.moleIntervalId = setInterval(() => {
       if (!this.model.running) return;
 
-      this.model.spawnMole(3);
+      this.model.spawnMole(3, 2000);
       this.view.render(this.model.board);
     }, 1000);
+
+    //spawn snake every 2 seconds
+    this.model.snakeIntervalId = setInterval(() => {
+      if (!this.model.running) return;
+
+      this.model.spawnSnake();
+      this.view.render(this.model.board);
+    }, 2000);
   }
 
   onCellClick(cellId) {
@@ -48,6 +56,11 @@ export class GameController {
 
     const cell = this.model.board[cellId];
     if (!cell) return;
+
+    if (cell.hasSnake) {
+      this.endGameBySnake();
+      return;
+    }
 
     if (cell.hasMole) {
       // score +1, remove mole
@@ -59,9 +72,18 @@ export class GameController {
     }
   }
 
+  endGameBySnake() {
+    this.model.stop();
+    this.model.setAllSnakes();
+    this.view.render(this.model.board);
+
+    alert("Game Over! You clicked on a snake!");
+  }
+
   endGame() {
     this.model.stop();
     this.model.clearMoles();
+    this.model.clearSnakes();
     this.view.render(this.model.board);
 
     alert("Time is Over!");
