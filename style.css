@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  text-align: center;
+}
+
+/* ===== Header: 3 rows centered ===== */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;           
+  padding: 24px 12px 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.score-wrap {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.score {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* button */
+.btn {
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 14px;
+}
+.btn:hover { transform: translateY(-1px); }
+
+/* ===== Timer: fixed top-right, number below text ===== */
+.timer {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+}
+
+.time-left {
+  font-size: 17px;
+  margin-top: 6px;
+}
+
+/* ===== Board centered ===== */
+.main {
+  display: flex;
+  justify-content: center;
+  padding: 14px 12px 40px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
+  grid-template-rows: repeat(3, 200px);
+  gap: 12px;
+  width: 836px;
+}
+
+/* circle blocks */
+.cell {
+  width: 200px;
+  height: 200px;
+  border: 2px solid brown;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  overflow: hidden; 
+}
+
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

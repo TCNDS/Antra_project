@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whack-a-Mole</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="title">Welcome to Whack-a-Mole Game</h1>
+
+    <div class="score-wrap">
+        <span>Let's Go, your total score is</span>
+        <!-- Score -->
+        <span class="score" id="score">0</span>
+    </div>
+
+    <button id="start-btn" class="btn" type="button">
+        Start Game
+    </button>
+  </header>
+
+  <div class="timer">
+    <span>Time Left</span>
+    <!-- Time-left --> 
+    <span class="time-left" id="time-left">20</span>
+  </div>
+
+  <main class="main">
+    <section id="board" class="board" aria-label="Game board">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
